@@ -1,0 +1,13 @@
+{
+  "name": "Demo Nail Studio",
+  "about": "A friendly nail and spa studio. This is a demo: change the name and this sentence to your own salon.",
+  "opening_hours": {
+    "Monday": "09:00-19:00",
+    "Tuesday": "09:00-19:00",
+    "Wednesday": "09:00-19:00",
+    "Thursday": "09:00-19:00",
+    "Friday": "09:00-20:00",
+    "Saturday": "09:00-17:00",
+    "Sunday": "closed"
+  }
+}

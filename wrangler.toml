@@ -1,0 +1,19 @@
+# Cloudflare settings for your salon app.
+# The "Deploy to Cloudflare" button reads this file, makes a NEW D1 database
+# for you and writes its real id here in your copy.
+name = "reefs-salon"
+main = "src/server/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The pages (built by `vite build` into dist/). /api/* goes to the code first.
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "salon-booking-db"
+database_id = "dc925c50-b562-4b23-a38f-386340e12736"
+migrations_dir = "migrations"

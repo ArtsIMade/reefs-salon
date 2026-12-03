@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salon booking (demo)</title>
+  <meta name="description" content="Open-source salon and spa booking, staff scheduling, and business management">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Salon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --demo-banner-height: 2rem; }
+    #demo-banner { height: var(--demo-banner-height); display: flex; align-items: center; justify-content: center;
+      background: #111827; color: #ffffff; font: 600 14px/1 Inter, system-ui, sans-serif; letter-spacing: .01em; }
+  </style>
+</head>
+<body>
+  <!-- The Demo banner must stay on every page (class rule). -->
+  <div id="demo-banner" role="note">Demo — bookings are not real</div>
+  <div id="app"></div>
+  <script type="module" src="/src/client/main.tsx"></script>
+</body>
+</html>

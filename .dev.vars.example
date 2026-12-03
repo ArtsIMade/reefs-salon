@@ -1,0 +1,4 @@
+# The salon owner's password. The Deploy page shows this example in its OWNER_PASSWORD field:
+# DELETE it and type your own new password (10 or more characters). The app refuses this example value.
+# On your laptop: copy this file to .dev.vars and put your own password there. Never commit .dev.vars.
+OWNER_PASSWORD=TYPE-YOUR-OWN-PASSWORD
