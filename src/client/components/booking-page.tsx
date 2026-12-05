@@ -101,6 +101,12 @@ export function BookingPage() {
         <p className="booking-brand font-semibold">{salon.name}</p>
         <h1 className="text-3xl font-bold tracking-tight">Book an appointment</h1>
       </header>
+      {!bookingLink && (
+        <section aria-labelledby="booking-notice" className="mb-5 rounded-xl bg-[#ffee8c] px-4 py-3 text-neutral-900">
+          <h2 id="booking-notice" className="font-bold">NOTICE!</h2>
+          <p>Get a basic nail polish when book an appointment!</p>
+        </section>
+      )}
       {bookingLink ? (
         <section className="rounded-xl border bg-card p-5" role="status">
           <h2 className="text-lg font-semibold">Your appointment is booked</h2>
