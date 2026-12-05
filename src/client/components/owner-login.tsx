@@ -34,7 +34,7 @@ export function OwnerLogin({ passwordSet, onSignedIn }: { passwordSet: boolean; 
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Scissors className="h-4 w-4" />
           </div>
-          <h1 className="text-lg font-semibold">{salon.name}</h1>
+          <h1 className="text-lg font-semibold text-blue-700">{salon.name}</h1>
         </div>
         <p className="text-sm text-muted-foreground">Owner sign-in</p>
         {!passwordSet && (
