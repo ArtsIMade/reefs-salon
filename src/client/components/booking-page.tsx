@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import salon from "../../salon.json";
+import { NailPolishSelect } from "./nail-polish-select";
 import { formatTime } from "../lib/opening-hours";
 
 type Service = { id: number; name: string; duration: number; price: number };
@@ -15,9 +16,9 @@ export function BookingPage() {
   const [startTime, setStartTime] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
-  const [booked, setBooked] = useState(false);
+  const [bookingLink, setBookingLink] = useState("");
   const [refresh, setRefresh] = useState(0);
-  const request = useRef<{ details: string; id: string }>();
+  const request = useRef<{ details: string; id: string; accessCode: string }>();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -60,19 +61,25 @@ export function BookingPage() {
     event.preventDefault();
     if (sending || !times?.includes(startTime)) return;
     const form = new FormData(event.currentTarget as HTMLFormElement);
-    const payload = { date, start_time: startTime, service_ids: serviceIds, name: form.get("name"), phone: form.get("phone") };
+    const payload = {
+      date, start_time: startTime, service_ids: serviceIds,
+      name: form.get("name"), phone: form.get("phone"), nail_polish_color: form.get("nail_polish_color"),
+    };
     const details = JSON.stringify(payload);
-    if (request.current?.details !== details) request.current = { details, id: crypto.randomUUID() };
+    if (request.current?.details !== details) {
+      request.current = { details, id: crypto.randomUUID(), accessCode: crypto.randomUUID() };
+    }
+    const { id, accessCode } = request.current;
     setSending(true);
     setError("");
     try {
       const response = await fetch("/api/public/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...payload, request_id: request.current.id }),
+        body: JSON.stringify({ ...payload, request_id: id, access_code: accessCode }),
       });
       if (response.ok) {
-        setBooked(true);
+        setBookingLink(`/book/manage#${accessCode}`);
       } else {
         const data = await response.json().catch(() => ({})) as { error?: string };
         if (response.status === 409) {
@@ -94,10 +101,12 @@ export function BookingPage() {
         <p className="booking-brand font-semibold">{salon.name}</p>
         <h1 className="text-3xl font-bold tracking-tight">Book an appointment</h1>
       </header>
-      {booked ? (
+      {bookingLink ? (
         <section className="rounded-xl border bg-card p-5" role="status">
           <h2 className="text-lg font-semibold">Your appointment is booked</h2>
           <p className="mt-2">{new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })} at {formatTime(startTime)} salon time.</p>
+          <p className="mt-3">Save your private booking link to view your details or change your polish color. Keep it to yourself.</p>
+          <a className="mt-2 inline-block font-medium underline" href={bookingLink}>Manage your appointment</a>
           <p className="mt-1 text-muted-foreground">{services?.filter(({ id }) => serviceIds.includes(id)).map(({ name }) => name).join(", ")}</p>
         </section>
       ) : (
@@ -143,6 +152,7 @@ export function BookingPage() {
                 times === undefined ? <p role="status">Checking available times…</p> :
                   times.length === 0 && <p role="status">No times are available. Try another date or service selection.</p>
               )}
+              <NailPolishSelect />
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="space-y-1">
                   <span className="font-medium">Name</span>

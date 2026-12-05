@@ -5,6 +5,7 @@ export type AppointmentStatus = "booked" | "confirmed" | "in_progress" | "comple
 export interface Appointment {
   id: number;
   identifier: string;
+  nail_polish_color?: string | null;
   client_id: number;
   staff_id: number | null;
   status: AppointmentStatus;

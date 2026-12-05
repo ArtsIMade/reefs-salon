@@ -101,6 +101,7 @@ const AppointmentServiceSchema = z.object({
 const AppointmentSchema = z.object({
   id: z.number().int(),
   identifier: z.string(),
+  nail_polish_color: z.string().nullable().optional(),
   client_id: z.number().int(),
   staff_id: z.number().int().nullable(),
   status: z.string(),

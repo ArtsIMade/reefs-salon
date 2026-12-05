@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import salon from "../salon.json";
+import { ManageBooking } from "./components/manage-booking";
 import { BookingPage } from "./components/booking-page";
 import { OwnerLogin } from "./components/owner-login";
 import { AppContext } from "./context";
@@ -21,6 +22,7 @@ type Session = { owner: boolean; password_set: boolean };
 
 export function App() {
   useEffect(() => { document.title = salon.name; }, []);
+  if (/^\/book\/manage\/?$/.test(window.location.pathname)) return <ManageBooking />;
   return /^\/book\/?$/.test(window.location.pathname) ? <BookingPage /> : <OwnerEntry />;
 }
 
