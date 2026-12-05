@@ -31,6 +31,9 @@ export function Dashboard() {
         <p className="mt-1 text-sm text-muted-foreground">
           Open: {openingHoursText(salon.opening_hours)}
         </p>
+        <a href="/book" className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">
+          Open customer booking page
+        </a>
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
