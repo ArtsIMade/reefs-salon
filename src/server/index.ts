@@ -3,6 +3,8 @@ import { initDB, query, get, getCreated, run } from "./db.js";
 import { findConflicts, describeConflicts, toMinutes, type Busy } from "./scheduling.js";
 import { requireOwner, login, logout, session, type AuthEnv } from "./auth.js";
 
+import { publicBooking } from "./public-booking.js";
+
 type Env = AuthEnv;
 
 // Bad input (a missing field, a negative number…) answers 400 with { error }.
@@ -26,6 +28,7 @@ app.use("/api/*", requireOwner);
 app.post("/api/login", login);
 app.post("/api/logout", logout);
 app.get("/api/session", session);
+app.route("/api/public", publicBooking);
 
 // ── Shared Schemas ─────────────────────────────────────────────────
 

@@ -2,7 +2,7 @@
  * Opening hours from src/salon.json as one short line for a phone screen.
  * Days next to each other with the same hours are joined.
  */
-function formatTime(time: string): string {
+export function formatTime(time: string): string {
   const [hours, minutes] = time.split(":");
   const hour = Number(hours);
   return `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"}`;

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import salon from "../salon.json";
+import { BookingPage } from "./components/booking-page";
 import { OwnerLogin } from "./components/owner-login";
 import { AppContext } from "./context";
 import { useAppState } from "./hooks/use-app";
@@ -18,10 +19,14 @@ import { ErrorBanner } from "./components/error-banner";
 
 type Session = { owner: boolean; password_set: boolean };
 
-/** Ask the server whether the owner is signed in; show the sign-in form until they are. */
 export function App() {
-  const [session, setSession] = useState<Session | null>(null);
   useEffect(() => { document.title = salon.name; }, []);
+  return /^\/book\/?$/.test(window.location.pathname) ? <BookingPage /> : <OwnerEntry />;
+}
+
+/** Ask the server whether the owner is signed in; show the sign-in form until they are. */
+function OwnerEntry() {
+  const [session, setSession] = useState<Session | null>(null);
   useEffect(() => {
     fetch("/api/session").then((r) => r.json() as Promise<Session>).then(setSession).catch(() => setSession({ owner: false, password_set: true }));
   }, []);
