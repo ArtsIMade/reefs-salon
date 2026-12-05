@@ -8,6 +8,6 @@ test("the booking page shows the yellow nail polish notice above the form", () =
   assert.ok(notice);
   assert.match(notice[0], /bg-\[#ffee8c\]/);
   assert.match(notice[0], /<h2[^>]*id="booking-notice"[^>]*>NOTICE!<\/h2>/);
-  assert.ok(notice[0].includes("<p>Get a basic nail polish when book an appointment!</p>"));
+  assert.ok(notice[0].includes("<p>Get a FREE basic nail polish when book an appointment!</p>"));
   assert.ok(notice.index! < page.indexOf("<form"));
 });
