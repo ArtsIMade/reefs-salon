@@ -28,7 +28,7 @@ function SidebarContent({ currentView, onNavigate }: { currentView: View; onNavi
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <Scissors className="h-4 w-4" />
         </div>
-        <span className="text-base font-semibold text-blue-700">{salon.name}</span>
+        <span className="text-base font-semibold text-sidebar-foreground">{salon.name}</span>
       </div>
       <Separator />
       <nav aria-label="Main navigation" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-2 py-3">
@@ -99,7 +99,7 @@ export function Sidebar({ currentView }: { currentView: View }) {
       <header className="flex shrink-0 items-center justify-between gap-3 border-b bg-sidebar px-4 py-2 md:hidden">
         <span className="flex items-center gap-2 text-sm font-semibold">
           <Scissors className="h-4 w-4 text-primary" />
-          <span className="text-blue-700">{salon.name}</span>
+          {salon.name}
         </span>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
