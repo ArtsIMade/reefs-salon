@@ -89,8 +89,8 @@ export function BookingPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-8">
-      <header className="mb-6">
+    <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-3 pb-8 sm:pt-8">
+      <header className="mb-3 sm:mb-6">
         <p className="booking-brand font-semibold">{salon.name}</p>
         <h1 className="text-3xl font-bold tracking-tight">Book an appointment</h1>
       </header>
@@ -116,7 +116,9 @@ export function BookingPage() {
                     }} />
                     <span>
                       <span className="block font-medium">{service.name}</span>
-                      <span className="block text-sm text-muted-foreground">{service.duration} min</span>
+                      <span className="block text-sm text-muted-foreground">
+                        {service.duration} min · ${service.price.toFixed(2)}
+                      </span>
                     </span>
                   </label>
                 ))}
