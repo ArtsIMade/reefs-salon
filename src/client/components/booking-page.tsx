@@ -91,7 +91,7 @@ export function BookingPage() {
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-8">
       <header className="mb-6">
-        <p className="font-semibold">{salon.name}</p>
+        <p className="booking-brand font-semibold">{salon.name}</p>
         <h1 className="text-3xl font-bold tracking-tight">Book an appointment</h1>
       </header>
       {booked ? (
